@@ -1,0 +1,22 @@
+# Fichier généré par Terraform : ne pas modifier à la main.
+[control_plane]
+%{ for nom, groupe in machines ~}
+%{ if groupe == "control_plane" ~}
+${nom} ansible_host=${ip[nom]}
+%{ endif ~}
+%{ endfor ~}
+ 
+[workers]
+%{ for nom, groupe in machines ~}
+%{ if groupe == "workers" ~}
+${nom} ansible_host=${ip[nom]}
+%{ endif ~}
+%{ endfor ~}
+ 
+[cluster:children]
+control_plane
+workers
+ 
+[cluster:vars]
+ansible_user=ubuntu
+ansible_ssh_private_key_file=../.ssh/id_ed25519

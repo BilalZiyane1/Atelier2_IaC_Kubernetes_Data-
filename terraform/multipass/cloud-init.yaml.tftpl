@@ -1,0 +1,4 @@
+#cloud-config
+# Exécuté une seule fois, au premier démarrage de chaque machine.
+ssh_authorized_keys:
+  - ${cle_publique}

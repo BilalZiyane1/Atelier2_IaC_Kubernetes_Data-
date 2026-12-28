@@ -1,0 +1,9 @@
+# Fichiers générés : jamais dans Git
+.ssh/
+kubeconfig
+ansible/inventaire.ini
+terraform/*/.terraform/
+terraform/*/.generated/
+terraform/*/terraform.tfstate*
+journaux/
+inventaire-avant.ini
